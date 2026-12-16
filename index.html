@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="hy"><head><meta charset="utf-8"><title>Սեղանապետ</title>
 <meta name="description" content="Սեղանապետ՝ հայերեն թիմային խաղ խնջույքի համար։ 2–4 թիմ, 5 փուլ։">
+<meta property="og:title" content="Սեղանապետ՝ հայերեն խաղ խնջույքի համար"><meta property="og:description" content="2–4 թիմ, 5 փուլ, մեծ էկրան։ Փորձեք անվճար։"><meta property="og:image" content="https://vazgenasryan.github.io/seghanapet/cover.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800&family=Noto+Serif+Armenian:wght@800&display=swap">
 <style>
@@ -46,6 +47,7 @@ header{display:flex;gap:8px;padding:10px max(12px,2vw);background:var(--deep);al
 .pod{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,28px);margin:20px 0 28px}
 .pod div{flex:0 1 220px;text-align:center}.pod svg{width:70%;margin:auto}.pod p{background:var(--pale);color:var(--ink);border-radius:16px 16px 0 0;margin:8px 0 0;padding:12px 6px;display:flex;flex-direction:column;justify-content:flex-start;overflow-wrap:anywhere}
 .pod .w0 p{background:var(--apr)}
+.share a,.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;border-radius:14px;background:var(--pale);color:var(--ink);font-weight:800;text-decoration:none}
 @media(max-width:760px){.start{grid-template-columns:1fr}.start>svg{width:56%;margin:auto;order:-1}.plates{grid-template-columns:1fr 1fr}.plate:last-child{grid-column:1/-1;width:50%;margin:auto}.ans{grid-template-columns:1fr}.ans button{min-height:58px}main{justify-content:flex-start}.sc{flex:1 1 44%;flex-wrap:wrap;justify-content:center}.sc span{order:5;flex:1 0 100%;text-align:center;font-size:.85em}}
 @media(prefers-reduced-motion:no-preference){.hop{animation:hop 1.1s ease-in-out infinite alternate}@keyframes hop{to{transform:translateY(-9px)}}}
 </style></head><body><div id="app"></div>
@@ -130,7 +132,7 @@ const A={
  who(b){if(G.lock)return;G.lock=1;add(+b.dataset.i,5);good();next()},
  end(){stop();S.page='end';save();const o=S.names.slice(0,S.n).map((x,i)=>[x,S.score[i],i]).sort((a,b)=>b[1]-a[1]),tie=o[0][1]===o[1][1],mx=o[0][1]||1;good();
   show(`<main style="text-align:center"><h1 style="font-size:clamp(32px,5vw,72px)">${tie?'Ոչ-ոքի։ Եվս մեկ ռաունդ':`Հաղթեց ${esc(o[0][0])} թիմը`}</h1><div class="pod">${o.map((x,i)=>`<div class="w${x[1]===o[0][1]?0:1}"><div class="${x[1]===o[0][1]?'hop':''}">${ICON[x[2]]}</div><p style="min-height:${70+150*x[1]/mx|0}px"><b style="font-size:1.6em">${x[1]}</b>${esc(x[0])}</p></div>`).join('')}</div>
-  ${DEMO?'<p style="font-weight:400">Սա անվճար փորձնական տարբերակն էր։ Ամբողջական խաղում ավելի շատ հարց ու բառ կա, և կարող եք ավելացնել ձեր սեփական հարցերը։ Պատվիրելու համար գրեք նրան, ով ձեզ ուղարկել է այս հղումը։</p>':''}
+  ${DEMO?'<p style="font-weight:400">Սա անվճար փորձնական տարբերակն էր։ Ամբողջական խաղում ավելի շատ հարց ու բառ կա, և կարող եք ավելացնել ձեր սեփական հարցերը։ Պատվիրելու համար գրեք նրան, ով ձեզ ուղարկել է այս հղումը։</p><p>Դո՞ւր եկավ։ Ուղարկեք ընկերոջը</p><div class="row mid share" style="margin:18px 0"><a class="w" target="_blank" rel="noopener" href="https://t.me/share/url?url=https%3A//vazgenasryan.github.io/seghanapet/&text=%D5%80%D5%A1%D5%B5%D5%A5%D6%80%D5%A5%D5%B6%20%D5%AD%D5%A1%D5%B2%20%D5%B4%D5%A5%D6%80%20%D4%B1%D5%B4%D5%A1%D5%B6%D5%B8%D6%80%D5%AB%20%D5%BD%D5%A5%D5%B2%D5%A1%D5%B6%D5%AB%20%D5%B0%D5%A1%D5%B4%D5%A1%D6%80%D6%89%20%D4%B1%D5%B6%D5%BE%D5%B3%D5%A1%D6%80%20%D6%83%D5%B8%D6%80%D5%B1%D5%AB%D6%80">Telegram</a><a class="w" target="_blank" rel="noopener" href="https://wa.me/?text=%D5%80%D5%A1%D5%B5%D5%A5%D6%80%D5%A5%D5%B6%20%D5%AD%D5%A1%D5%B2%20%D5%B4%D5%A5%D6%80%20%D4%B1%D5%B4%D5%A1%D5%B6%D5%B8%D6%80%D5%AB%20%D5%BD%D5%A5%D5%B2%D5%A1%D5%B6%D5%AB%20%D5%B0%D5%A1%D5%B4%D5%A1%D6%80%D6%89%20%D4%B1%D5%B6%D5%BE%D5%B3%D5%A1%D6%80%20%D6%83%D5%B8%D6%80%D5%B1%D5%AB%D6%80%D5%9D%20https%3A//vazgenasryan.github.io/seghanapet/">WhatsApp</a><a class="w" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=https%3A//vazgenasryan.github.io/seghanapet/">Facebook</a></div>':''}
   <div class="row mid"><button data-a="menu">Վերադառնալ սեղանին</button><button class="q" data-a="start">Նոր խաղ</button></div></main>`)}
 };
 function keep(){if(!$('#title'))return;S.title=$('#title').value.trim();for(let i=0;i<S.n;i++)S.names[i]=$('#t'+i).value.trim()||NAMES[i];if($('#own'))S.own=$('#own').value;save()}
